@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="attacks-container">
+    <h2>Attack Identification & Security Precautions</h2>
+    <p class="page-description">Understand how to recognize and defend against common threats in Wireless Sensor Networks.</p>
+
+    <!-- Sinkhole Attack -->
+    <div class="attack-card">
+        <h3>1. Sinkhole Attack</h3>
+        <p><strong>🔍 Identification:</strong></p>
+        <ul>
+            <li>Packet Drop Rate > 0.5</li>
+            <li>Energy Consumption < 0.3</li>
+            <li>Node falsely advertises optimal routing paths</li>
+        </ul>
+        <p><strong>🛡️ Precaution:</strong></p>
+        <ul>
+            <li>Use multipath routing protocols (e.g., AOMDV)</li>
+            <li>Implement trust-based validation of route replies</li>
+            <li>Monitor neighbor consistency and packet forwarding behavior</li>
+        </ul>
+    </div>
+
+    <!-- Sybil Attack -->
+    <div class="attack-card">
+        <h3>2. Sybil Attack</h3>
+        <p><strong>🔍 Identification:</strong></p>
+        <ul>
+            <li>Neighbor Count Ratio > 0.8</li>
+            <li>Single physical node claims multiple identities</li>
+            <li>Inconsistent RSSI or geographic positioning</li>
+        </ul>
+        <p><strong>🛡️ Precaution:</strong></p>
+        <ul>
+            <li>Use cryptographic identity binding (e.g., digital certificates)</li>
+            <li>Validate identities using RSSI or signal strength</li>
+            <li>Deploy centralized identity management in cluster heads</li>
+        </ul>
+    </div>
+
+    <!-- Blackhole Attack -->
+    <div class="attack-card">
+        <h3>3. Blackhole Attack</h3>
+        <p><strong>🔍 Identification:</strong></p>
+        <ul>
+            <li>Packet Drop Rate > 0.7</li>
+            <li>Normal or low energy consumption</li>
+            <li>Node accepts but never forwards data packets</li>
+        </ul>
+        <p><strong>🛡️ Precaution:</strong></p>
+        <ul>
+            <li>Use acknowledgment (ACK)-based forwarding</li>
+            <li>Deploy cooperative watchdog mechanisms</li>
+            <li>Isolate nodes with abnormal drop rates</li>
+        </ul>
+    </div>
+
+    <!-- DoS Attack -->
+    <div class="attack-card">
+        <h3>4. Denial-of-Service (DoS) Attack</h3>
+        <p><strong>🔍 Identification:</strong></p>
+        <ul>
+            <li>Sudden spike in traffic to a node</li>
+            <li>Rapid battery depletion</li>
+            <li>Reduced network throughput</li>
+        </ul>
+        <p><strong>🛡️ Precaution:</strong></p>
+        <ul>
+            <li>Implement rate limiting at MAC layer</li>
+            <li>Use sleep-scheduling to conserve energy</li>
+            <li>Deploy lightweight anomaly detection at cluster heads</li>
+        </ul>
+    </div>
+
+    <div class="back-link">
+        <a href="{{ url_for('main') }}" class="btn-secondary">← Back to Detection</a>
+    </div>
+</div>
+{% endblock %}

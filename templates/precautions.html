@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Precautions & Attack Identification - WSN Security</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #f0f4f8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-brand {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .container {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .card h2 {
+            color: #64b5f6;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #4fc3f7;
+            margin: 20px 0 12px;
+        }
+
+        ul {
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .attack-item {
+            background: rgba(244, 67, 54, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #f44336;
+        }
+
+        .precaution-item {
+            background: rgba(76, 175, 80, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+            color: #cce5ff;
+            background: rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">WSN Security</div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('main') }}">Detection</a>
+            <a href="{{ url_for('personal_details') }}">Personal Details</a>
+            <a href="{{ url_for('precautions') }}">Precautions</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>🛡️ Precautions & Attack Identification</h2>
+
+            <h3>🔴 Common WSN Attacks & Identification</h3>
+
+            <div class="attack-item">
+                <strong>Sinkhole Attack</strong><br>
+                A malicious node falsely advertises a high-quality route to attract network traffic, then drops or alters packets.<br>
+                <em>Identification:</em> Abnormally high packet rate + rapid energy depletion in neighboring nodes.
+            </div>
+
+            <div class="attack-item">
+                <strong>Wormhole Attack</strong><br>
+                Two colluding attackers tunnel packets from one point to another, disrupting routing protocols.<br>
+                <em>Identification:</em> Unexpected routing anomalies, inconsistent hop counts, or timing discrepancies.
+            </div>
+
+            <div class="attack-item">
+                <strong>Denial-of-Service (DoS) Attack</strong><br>
+                Overwhelms sensor nodes with excessive traffic or requests, draining battery or blocking services.<br>
+                <em>Identification:</em> Extremely low packet rate, unresponsive nodes, or sudden energy drop.
+            </div>
+
+            <h3>🟢 Recommended Precautions</h3>
+
+            <div class="precaution-item">
+                ✅ <strong>Deploy ML-Based Anomaly Detection</strong><br>
+                Use lightweight machine learning models (like this framework) to detect deviations from normal behavior in real time.
+            </div>
+
+            <div class="precaution-item">
+                ✅ <strong>Implement Lightweight Cryptography</strong><br>
+                Use ECC (Elliptic Curve Cryptography) or AES-128 for secure communication without overloading nodes.
+            </div>
+
+            <div class="precaution-item">
+                ✅ <strong>Enable Watchdog Mechanisms</strong><br>
+                Monitor neighbor node behavior to detect packet-dropping or misrouting.
+            </div>
+
+            <div class="precaution-item">
+                ✅ <strong>Regular Firmware Updates</strong><br>
+                Patch vulnerabilities and improve resilience through secure over-the-air (OTA) updates.
+            </div>
+
+            <div class="precaution-item">
+                ✅ <strong>Use Redundant Routing Paths</strong><br>
+                Avoid single points of failure by maintaining multiple communication routes.
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 WSN Security Framework. All rights reserved. | Privacy Policy | Terms of Use</p>
+    </footer>
+</body>
+</html>

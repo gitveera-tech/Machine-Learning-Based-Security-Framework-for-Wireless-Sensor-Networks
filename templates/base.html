@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>{% block title %}WSN Security Framework{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar (hidden on informative page) -->
+    {% if request.endpoint != 'informative' %}
+    <nav class="navbar">
+        <div class="nav-brand">WSN Security</div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('main') }}">Detection</a></li>
+            <li><a href="{{ url_for('personal_details') }}">Personal Details</a></li>
+            <li><a href="{{ url_for('precautions') }}">Precautions</a></li>
+            {% if 'user_id' in session %}
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            {% else %}
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+
+    <!-- Main Content Area -->
+    <main class="content">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'error' if category == 'error' else 'info' }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Page-Specific Content -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer (hidden on informative page) -->
+    {% if request.endpoint != 'informative' %}
+    <footer class="footer">
+        <p>&copy; 2025 WSN Security Framework. All rights reserved. | Privacy Policy | Terms of Use</p>
+    </footer>
+    {% endif %}
+
+    <!-- Optional: JavaScript for future enhancements -->
+    <script>
+        // Fade-in animation on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const main = document.querySelector('main');
+            if (main) {
+                main.style.opacity = '0';
+                main.style.transition = 'opacity 0.6s ease-in-out';
+                setTimeout(() => { main.style.opacity = '1'; }, 50);
+            }
+        });
+    </script>
+</body>
+</html>
